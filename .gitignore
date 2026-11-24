@@ -1,0 +1,31 @@
+# 构建目录（Qt Creator / CMake 生成）
+build/
+build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+
+# 运行期产物
+hospital.db
+hospital.db-journal
+selftest.db
+selftest.db-journal
+config.ini
+
+# Qt Creator / 编辑器
+*.user
+*.user.*
+*.autosave
+.vscode/
+.idea/
+
+# 编译产物
+*.o
+*.obj
+*.pdb
+*.ilk
+*.exp
+moc_*.cpp
+qrc_*.cpp
+ui_*.h

@@ -1,0 +1,8 @@
+; 数据库连接配置示例（把本文件复制为 config.ini 放到可执行文件同目录）
+; 不配置也能直接运行：程序默认在可执行文件同目录创建 hospital.db
+[database]
+; path = D:/QtProjects/hospital.db
+;
+; 演示「数据库连接失败应有明确提示」：
+; 把上面一行取消注释并改成不存在的目录，例如 Z:/not_exist/hospital.db
+; 重新启动程序，会弹出明确的中文错误提示，且登录按钮被禁用。
