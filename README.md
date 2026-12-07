@@ -89,7 +89,7 @@ MultiThreadChatRoom/
 │   ├── self_test_output.txt       --self-test 实机输出存档（7/7 通过）
 │   ├── e2e_output.txt             端到端验证实机输出存档（5/5 通过）
 │   ├── server_run.log             服务器完整运行日志（含各线程 ID，可直接引用）
-│   └── git_log.txt                Git 提交历史存档（8 次提交，对应实验步骤）
+│   └── git_log.txt                Git 提交历史存档（9 次提交，对应实验步骤）
 └── build/                         windeployqt 部署好的可直接运行程序
 ```
 
@@ -236,10 +236,19 @@ MultiThreadChatRoom/
 
 ## 八、Git 提交历史
 
-对应实验步骤做了 8 次真实提交，`tools/git_log.txt` 是导出的存档，录视频时可直接展示：
+对应实验步骤做了 **9 次真实提交**（7 个实验步骤 + 导出日志存档 + 补充文档），
+`tools/git_log.txt` 是完整导出的存档，录视频时可直接展示 `git log --oneline`：
 
 ```
-git log --oneline
+e0fde89  文档: 补充 README 与实验报告填写素材
+9e0353a  补充: 导出 Git 提交历史存档(供实验报告展示)
+e5890ed  步骤7: 增加7项并发/异常自动化测试、端到端验证脚本与界面截图
+0d0a8e6  步骤6: 完成客户端(独立网络线程、JSON解析、私聊、自动重连、界面)
+3e2825b  步骤5: 完成服务器界面与启动/停止状态、日志窗口
+900237f  步骤4: 实现QTcpServer监听、JSON解析、广播/私聊/用户列表与断线隔离
+d748c65  步骤3: 实现两种Qt多线程方法(QThread子类化+moveToThread)与QSemaphore生产者消费者
+01b36b2  步骤2: 实现长度前缀帧协议与JSON消息(解决TCP粘包半包),线程池日志
+3d4bb90  步骤1: 创建 subdirs 项目骨架(ChatServer/ChatClient)与双构建配置
 ```
 
 ---
