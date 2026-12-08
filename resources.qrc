@@ -1,0 +1,13 @@
+<RCC>
+    <qresource prefix="/qml">
+        <file alias="Main.qml">qml/Main.qml</file>
+        <file alias="OverviewPage.qml">qml/OverviewPage.qml</file>
+        <file alias="DevicesPage.qml">qml/DevicesPage.qml</file>
+        <file alias="CommandsPage.qml">qml/CommandsPage.qml</file>
+        <file alias="LogsPage.qml">qml/LogsPage.qml</file>
+        <file alias="StatusDot.qml">qml/StatusDot.qml</file>
+        <file alias="StatCard.qml">qml/StatCard.qml</file>
+        <file alias="SectionCard.qml">qml/SectionCard.qml</file>
+        <file alias="FlatButton.qml">qml/FlatButton.qml</file>
+    </qresource>
+</RCC>

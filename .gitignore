@@ -1,0 +1,25 @@
+# ---- Qt 构建产物 ----
+build/
+release/
+*.o
+*.obj
+Makefile
+Makefile.Debug
+Makefile.Release
+.qmake.stash
+moc_*.cpp
+qrc_*.cpp
+ui_*.h
+
+# ---- 运行时产物（本地生成，不入库） ----
+bin/*.exe
+bin/*.db
+bin/*.csv
+bin/bridge/
+bin/simulator.exe
+
+# ---- 系统 / 编辑器 ----
+Thumbs.db
+desktop.ini
+*.user
+*.autosave
