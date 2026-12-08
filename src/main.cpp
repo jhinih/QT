@@ -173,7 +173,6 @@ int main(int argc, char* argv[])
     netThread.wait(2000);
     storageThread.quit();
     storageThread.wait(2000);
-    delete net;
-    delete storage;
+    // net / storage 已通过 deleteLater 随线程退出销毁，这里不再 delete
     return ret;
 }
