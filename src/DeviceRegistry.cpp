@@ -6,9 +6,37 @@ DeviceRegistry::DeviceRegistry(QObject* parent)
 {
 }
 
+// 清掉某台设备的历史去重记录：设备重连后序号从头计数，
+// 旧会话的 "id:seq" 不能再拦新会话的报文。
+void DeviceRegistry::resetSeqHistory(const QString& deviceId)
+{
+    const QString prefix = deviceId + QLatin1Char(':');
+    if (m_seenOrder.isEmpty())
+        return;
+    QStringList keep;
+    keep.reserve(m_seenOrder.size());
+    for (const QString& k : m_seenOrder) {
+        if (k.startsWith(prefix))
+            m_seen.remove(k);
+        else
+            keep.append(k);
+    }
+    m_seenOrder = keep;
+}
+
 bool DeviceRegistry::onMessage(const DeviceMessage& m)
 {
-    // 重复消息处理：以 "设备ID:序号" 去重，序号为 0 的控制消息不去重
+    // 重复消息处理：以 "设备ID:序号" 去重，序号为 0 的控制消息不去重。
+    // 注意重连场景：设备重连（或重启）后序号会从头计数，若直接查表会把新会话
+    // 的报文全部误判成重复包丢弃（表现为重连后消息数不涨、心跳不刷新）。
+    // 因此序号一旦回退，就视为新一轮会话，清掉该设备的历史去重记录。
+    if (m.seq > 0) {
+        auto prev = m_devices.find(m.deviceId);
+        if (prev != m_devices.end() && prev->lastSeq > 0 && m.seq < prev->lastSeq) {
+            resetSeqHistory(m.deviceId);
+            prev->lastSeq = 0;
+        }
+    }
     const QString key = m.deviceId + QStringLiteral(":") + QString::number(m.seq);
     if (m.seq > 0 && m_seen.contains(key))
         return false;
