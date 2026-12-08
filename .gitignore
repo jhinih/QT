@@ -23,3 +23,6 @@ Thumbs.db
 desktop.ini
 *.user
 *.autosave
+
+# 模拟器构建产物
+simulator/bin/
