@@ -237,8 +237,15 @@ MultiThreadChatRoom/
 ## 八、Git 提交历史
 
 按实验步骤做了 **7 次核心提交**（步骤 1–7），另有文档与存档维护提交，
-`tools/git_log.txt` 是交付时导出的完整历史存档，录视频时直接展示 `git log --oneline`
-即可（以命令实际输出为准）。7 个步骤提交依次为：
+`tools/git_log.txt` 是导出的历史存档，录视频时直接展示 `git log --oneline`
+即可（以命令实际输出为准）。
+
+**已推送到 GitHub**：本实验成果位于仓库 `https://github.com/jhinih/QT` 的**独立分支
+`exp4`**，与 `main` / `exp1` / `exp2` / `exp3` 各分支的历史完全独立、互不影响
+（该分支根提交无父提交）。本地 `exp4` 分支已追踪 `origin/exp4`（SSH 443 通道）。
+在线查看提交历史：`https://github.com/jhinih/QT/commits/exp4`。
+
+7 个步骤提交依次为：
 
 ```
 e5890ed  步骤7: 增加7项并发/异常自动化测试、端到端验证脚本与界面截图
@@ -254,7 +261,8 @@ d748c65  步骤3: 实现两种Qt多线程方法(QThread子类化+moveToThread)�
 
 ## 九、录制测试视频的建议顺序
 
-1. 展示 `git log --oneline`（8 次提交，对应 7 个实验步骤）。
+1. 展示 `git log --oneline`（多条提交，其中 7 条对应实验步骤，以实际输出为准），
+   再打开 `https://github.com/jhinih/QT/commits/exp4` 展示线上独立分支的提交历史。
 2. 运行 `build/ChatServer.exe --auto-start 8888`，界面显示「● 运行中」。
 3. 依次打开 3 个 `build/ChatClient.exe`，分别用 Alice / Bob / Carol 登录，
    展示三端在线列表都是 3 人。
